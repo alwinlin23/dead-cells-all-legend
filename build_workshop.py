@@ -22,6 +22,7 @@ PUBLIC = "0"
 MOD_NAME = "All Legend"
 TITLE = "All Legend | 全武器传奇"
 GITHUB_URL = "https://github.com/alwinlin23/dead-cells-all-legend"
+MELEE_RANGE_URL = "https://steamcommunity.com/sharedfiles/filedetails/?id=3849121971"
 GAME_UPDATE = "35.9"
 WORKSHOP_DESCRIPTION_LIMIT = 8000
 GEAR_GROUPS = {"DeployedTrap", "Grenade", "SideKick", "Power", "Melee", "Ranged", "Shield"}
@@ -33,6 +34,8 @@ DESCRIPTION_TEMPLATE = f"""[h2]简体中文[/h2]
 平时不买的那把剑，这回挂了个 IV-L，没准就想买来砍两下。宝箱里开出 V-L 的盾，就试试打一关盾反。打怪掉了只 L 猫头鹰，正好配把弓试试。
 
 觉得太强了，就在留言区说说哪儿该调低。试出了什么好玩的搭配也欢迎分享。
+
+做近战范围 Mod 时我也是这么想的。平时嫌指虎手短，就让它打远一点，捡起来过一张图试试。[url={MELEE_RANGE_URL}]试试近战武器攻击范围 ×2[/url]
 
 [h3]怎么开[/h3]
 
@@ -61,6 +64,8 @@ Tired of using the same gear every run? Give All Legend a shot. You might find a
 That sword you usually leave in the shop might be IV-L this time. Give it a few swings. A V-L shield from a chest is a good excuse to try parrying, and you could pair an L owl drop with a bow for a biome.
 
 If it feels too strong, tell me what you'd tone down in the comments. Fun combos are welcome too.
+
+I made the melee range mod for the same reason. Those gauntlets you always pass up because they make you get too close? Give them twice the reach and take them through a biome. [url={MELEE_RANGE_URL}]Try Melee Weapon Range ×2[/url]
 
 [h3]How to turn it on[/h3]
 

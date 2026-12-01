@@ -10,6 +10,8 @@
 
 觉得太强了，就去工坊留言说说哪儿该调低。试出了什么好玩的搭配也欢迎分享。
 
+做近战范围 Mod 时我也是这么想的。平时嫌指虎手短，就让它打远一点，捡起来过一张图试试。[试试近战武器攻击范围 ×2](https://steamcommunity.com/sharedfiles/filedetails/?id=3849121971)
+
 ### 怎么开
 
 1. 在 Steam 工坊订阅 All Legend。
@@ -97,6 +99,8 @@ Tired of using the same gear every run? Give All Legend a shot. You might find a
 That sword you usually leave in the shop might be `IV-L` this time. Give it a few swings. A `V-L` shield from a chest is a good excuse to try parrying, and you could pair an `L` owl drop with a bow for a biome.
 
 If it feels too strong, tell me what you'd tone down in the Workshop comments. Fun combos are welcome too.
+
+I made the melee range mod for the same reason. Those gauntlets you always pass up because they make you get too close? Give them twice the reach and take them through a biome. [Try Melee Weapon Range ×2](https://steamcommunity.com/sharedfiles/filedetails/?id=3849121971)
 
 ### How to turn it on
 
