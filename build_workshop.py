@@ -59,7 +59,15 @@ In Custom Mode, enable All weapons and skills are legendary to get L quality on 
 
 [h3]Changelog[/h3]
 
-{{changelog_en}}"""
+{{changelog_en}}
+
+[h2]实机截图 / In-game screenshots[/h2]
+
+[b]开局勾选 All Legend / Select All Legend when starting a run[/b]
+[img]https://images.steamusercontent.com/ugc/10349812657173867449/3F771070C99C1AA708EB3BDF1A64CC8BA50AD4DD/[/img]
+
+[b]激光月刃 IV-L / IV-L weapon tooltip[/b]
+[img]https://images.steamusercontent.com/ugc/9396444641449295791/CB6680996B7DC24D63FFCDB0A626257FEB00EC34/[/img]"""
 
 
 def vdf_value(value):
