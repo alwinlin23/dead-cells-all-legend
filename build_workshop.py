@@ -28,33 +28,25 @@ GEAR_GROUPS = {"DeployedTrap", "Grenade", "SideKick", "Power", "Melee", "Ranged"
 LEGENDARY_WEIGHT = 1 << 30
 DESCRIPTION_TEMPLATE = f"""[h2]简体中文[/h2]
 
-一把平时会跳过的武器，掉落时带着传奇标记 L，我就更愿意拿它打一关。这是我做 All Legend 的初衷。
+厌倦了一直用同一套装备？试试 All Legend 吧，也许会有不一样的体验 😜
 
-[b]欢迎反馈平衡性。[/b] 如果觉得这个 Mod 让装备太强，欢迎留言说说哪些效果可以调低。也欢迎分享你试到的有趣搭配。
+平时不买的那把剑，这回挂了个 IV-L，没准就想买来砍两下。宝箱里开出 V-L 的盾，就试试打一关盾反。打怪掉了只 L 猫头鹰，正好配把弓试试。
 
-[list]
-[*][b]跟着掉落换打法。[/b] 捡到 L 盾牌就试试格挡反击，碰到 L 猫头鹰召唤就配一把远程武器。
-[*][b]给下一局加点挑战。[/b] 用拿到的第一把 L 武器打完整个区域，看看它能不能带你过关。
-[/list]
+觉得太强了，就在留言区说说哪儿该调低。试出了什么好玩的搭配也欢迎分享。
 
-在普通模式开始新局时勾选 All Legend。普通商店、宝箱或敌人掉落中的武器、盾牌和技能（含宠物召唤），符合传奇生成条件且有普通词条槽时，都可以获得 L 品质。
+[h3]怎么开[/h3]
 
-[b]当前支持的游戏版本[/b]为《死亡细胞》Update {GAME_UPDATE}，已在 macOS Steam 构建 {BUILD_ID} 的装备生成器上验证。
+在 Steam 工坊订阅后进游戏，在「选项 → 玩法」里打开 Mod 界面。开一局普通模式，在 Mod 列表里勾选 All Legend。
 
-订阅并下载后，在游戏的「选项 → 玩法」中启用 Mod 界面，然后开始一局新的普通模式，在列表中勾选 All Legend。
+支持《死亡细胞》Update {GAME_UPDATE}，已在 macOS Steam 构建 {BUILD_ID} 验证掉落。
 
-[h3]掉落举例（v0.3.0）[/h3]
+[h3]哪些装备会出 L？[/h3]
 
-[list]
-[*][b]普通商店[/b]里，有普通词条槽的 IV 级剑可以显示 IV-L。没有普通槽的低等级装备会保留原品质。
-[*][b]普通宝箱和敌人掉落[/b]也遵循这套规则。例如，随机开出的 V 级盾牌和敌人掉落的 V 级猫头鹰召唤技能符合条件时，可以显示 V-L。
-[*][b]传奇祭坛[/b]沿用游戏的传奇生成规则，装备可带无色和这件物品的专属传奇词条。
-[*][b]开局固定装备和护符[/b]方面，生锈铁剑等 I 级装备可能没有普通槽。护符沿用原版品质规则。
-[/list]
+名字后面的 L 就是传奇品质。武器、盾牌和技能都能出，猫头鹰这类召唤也算。装备本身得能出传奇，这次掉落也得分到普通词条槽。普通掉落有几条词条，还是看装备等级。
 
-可放入背包的武器会保留品质。
+传奇祭坛照原版来，装备可以带无色和自己的专属传奇词条。固定的 I 级开局装备可能还是普通品质，护符也照原版。武器放进背包后会保留品质。
 
-在自定义模式中勾选「所有武器和技能都是传奇」，也能让生锈铁剑、初学者弓和木盾在开局获得 L 品质。
+想让生锈铁剑、初学者弓和木盾开局就带 L，在「自定义模式 → 高级选项 → 杂项」勾上「所有武器和技能都是传奇」，开新局时再选 All Legend。这个自定义选项会停用当局成就。
 
 [url={GITHUB_URL}]GitHub 源码[/url]
 
@@ -64,33 +56,25 @@ DESCRIPTION_TEMPLATE = f"""[h2]简体中文[/h2]
 
 [h2]English[/h2]
 
-When a weapon I'd usually skip drops with the legendary L marker, I'm much more likely to take it through a biome. That's why I made All Legend.
+Tired of using the same gear every run? Give All Legend a shot. You might find a new favorite 😜
 
-[b]Balance feedback is welcome.[/b] If the mod feels overpowered, tell us in the comments which effects you'd tone down. We'd also like to hear which combinations surprised you.
+That sword you usually leave in the shop might be IV-L this time. Give it a few swings. A V-L shield from a chest is a good excuse to try parrying, and you could pair an L owl drop with a bow for a biome.
 
-[list]
-[*][b]Build around the drop.[/b] Pick up an L shield and try a parry-focused run, or pair an L owl summon with a ranged weapon.
-[*][b]Try a first-weapon challenge.[/b] See if the first L weapon you pick up can carry you through an entire biome.
-[/list]
+If it feels too strong, tell me what you'd tone down in the comments. Fun combos are welcome too.
 
-Select All Legend when starting a new Normal Mode run. Eligible weapons, shields, and skills, including pet summons, can roll L in shops, chests, and enemy drops when they have a basic affix slot.
+[h3]How to turn it on[/h3]
 
-[b]Currently supported game version[/b] is Dead Cells Update {GAME_UPDATE}, verified with the item generator in macOS Steam build {BUILD_ID}.
+Subscribe on Steam Workshop, then turn on the mod interface in the game's Gameplay options. Start a Normal Mode run and select All Legend from the mod list.
 
-Subscribe and let Steam download the mod. Enable the mod interface in Gameplay options, start a new Normal Mode run, and select All Legend in the mod list.
+Supports Dead Cells Update {GAME_UPDATE}. Loot generation tested on macOS Steam build {BUILD_ID}.
 
-[h3]Loot examples (v0.3.0)[/h3]
+[h3]What can drop as L?[/h3]
 
-[list]
-[*][b]Regular shop[/b]. A level IV sword with a basic affix slot can show IV-L. Low-level gear with zero basic slots keeps its regular quality.
-[*][b]Regular chests and enemy drops[/b]. An eligible level V shield from a chest or Great Owl summon from an enemy can show V-L under the same rules.
-[*][b]Legendary altars[/b]. The base game's legendary loot path can grant Colorless scaling and the item's unique legendary affix.
-[*][b]Fixed starter gear and amulets[/b]. Level I gear such as the Rusty Sword can have zero basic slots. Amulets use the base game's quality rules.
-[/list]
+The L means legendary. Weapons, shields, and skills can get it, including pet summons. The item has to support legendary quality and get a basic affix slot. Regular loot still gets its number of affixes from the item's level.
 
-Weapons that fit in the Backpack keep their quality when stored.
+Legendary altars work as usual, with Colorless scaling and each item's own legendary affix. Fixed level I starter gear can still be regular, and amulets follow the base game's rules. Weapons keep their quality in the Backpack.
 
-In Custom Mode, enable All weapons and skills are legendary to get L quality on the starter sword, bow, and shield as well.
+To get L on the Rusty Sword, Beginner's Bow, and Wooden Shield at the start, turn on [b]All weapons and skills are legendary[/b] under [b]Custom Mode → Advanced Options → Miscellaneous[/b]. Start a new run and select All Legend. That Custom Mode option disables achievements for the run.
 
 [url={GITHUB_URL}]GitHub source code[/url]
 
