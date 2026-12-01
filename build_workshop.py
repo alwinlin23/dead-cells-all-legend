@@ -23,17 +23,27 @@ MOD_NAME = "All Legend"
 TITLE = "All Legend | 全武器传奇"
 GITHUB_URL = "https://github.com/alwinlin23/dead-cells-all-legend"
 GAME_UPDATE = "35.9"
+WORKSHOP_DESCRIPTION_LIMIT = 8000
 GEAR_GROUPS = {"DeployedTrap", "Grenade", "SideKick", "Power", "Melee", "Ranged", "Shield"}
 LEGENDARY_WEIGHT = 1 << 30
 DESCRIPTION_TEMPLATE = f"""[h2]简体中文[/h2]
+
+[b]欢迎反馈平衡性[/b]。如果觉得这个 Mod 让装备太强，欢迎在下方留言区提建议，说说希望调低哪些效果。
 
 [b]当前支持的游戏版本[/b]为《死亡细胞》Update {GAME_UPDATE}，已在 macOS Steam 构建 {BUILD_ID} 的装备生成器上验证。
 
 支持普通模式。订阅并下载后，在游戏的「选项 → 玩法」中启用 Mod 界面，然后开始一局新的普通模式，在列表中勾选 All Legend。
 
-有普通词条槽的近战武器、远程武器、盾牌和技能（含宠物召唤）可生成 L 品质。能放进背包的武器会带着自己的品质进背包。
+[h3]掉落举例（v0.3.0）[/h3]
 
-普通模式下，低等级装备可能还没有词条槽。护符走原版品质规则。无色缩放和专属传奇词条取决于装备的生成方式。
+[list]
+[*][b]普通商店[/b]里，有普通词条槽的 IV 级剑可以显示 IV-L。没有普通槽的低等级装备会保留原品质。
+[*][b]普通宝箱和敌人掉落[/b]也遵循这套规则。例如，随机开出的 V 级盾牌和敌人掉落的 V 级猫头鹰召唤技能符合条件时，可以显示 V-L。
+[*][b]传奇祭坛[/b]沿用游戏的传奇生成规则，装备可带无色和这件物品的专属传奇词条。
+[*][b]开局固定装备和护符[/b]方面，生锈铁剑等 I 级装备可能没有普通槽。护符沿用原版品质规则。
+[/list]
+
+可放入背包的武器会保留品质。
 
 在自定义模式中勾选「所有武器和技能都是传奇」，也能让生锈铁剑、初学者弓和木盾在开局获得 L 品质。
 
@@ -45,13 +55,22 @@ DESCRIPTION_TEMPLATE = f"""[h2]简体中文[/h2]
 
 [h2]English[/h2]
 
+[b]Balance feedback is welcome.[/b] If the mod feels overpowered, please tell us in the comments which effects you would tone down.
+
 [b]Currently supported game version[/b] is Dead Cells Update {GAME_UPDATE}, verified with the item generator in macOS Steam build {BUILD_ID}.
 
 Works in Normal Mode. Subscribe and let Steam download the mod. Enable the mod interface in Gameplay options, start a new Normal Mode run, and select All Legend in the mod list.
 
-Melee weapons, ranged weapons, shields, and skills, including pet summons, can roll L quality when they have a basic affix slot. Weapons keep their quality in the Backpack.
+[h3]Loot examples (v0.3.0)[/h3]
 
-Low-level gear can have zero affix slots in Normal Mode. Amulets use the base game's quality rules. Colorless scaling and unique legendary affixes depend on how the item is generated.
+[list]
+[*][b]Regular shop[/b]. A level IV sword with a basic affix slot can show IV-L. Low-level gear with zero basic slots keeps its regular quality.
+[*][b]Regular chests and enemy drops[/b]. An eligible level V shield from a chest or Great Owl summon from an enemy can show V-L under the same rules.
+[*][b]Legendary altars[/b]. The base game's legendary loot path can grant Colorless scaling and the item's unique legendary affix.
+[*][b]Fixed starter gear and amulets[/b]. Level I gear such as the Rusty Sword can have zero basic slots. Amulets use the base game's quality rules.
+[/list]
+
+Weapons that fit in the Backpack keep their quality when stored.
 
 In Custom Mode, enable All weapons and skills are legendary to get L quality on the starter sword, bow, and shield as well.
 
@@ -100,6 +119,8 @@ def workshop_metadata(readme):
         changelog_zh="\n\n".join(f"[b]{version}[/b]\n{summary}" for version, summary in releases_zh),
         changelog_en="\n\n".join(f"[b]{version}[/b]\n{summary}" for version, summary in releases_en),
     )
+    if len(description.encode("utf-8")) >= WORKSHOP_DESCRIPTION_LIMIT:
+        raise ValueError("The Workshop description exceeds Steam's UTF-8 size limit.")
     latest_version, latest_zh = releases_zh[0]
     _, latest_en = releases_en[0]
     return description, f"{latest_version}\n\n{latest_zh}\n\n{latest_en}"
@@ -142,6 +163,7 @@ def read_database(game_dir):
         entry = b"\x08data.cdb\x00"
         if directory.count(entry) != 1 or not directory.endswith(b"DATA"):
             raise ValueError("Could not locate data.cdb in the game archive.")
+        # PAK offsets are relative to the payload, after the directory and DATA marker.
         offset, length, checksum = struct.unpack_from(
             "<III", directory, directory.index(entry) + len(entry)
         )
@@ -166,6 +188,7 @@ def pack_rows(database, changes):
         directory += bytes([len(name)]) + name + b"\x01" + struct.pack("<I", len(rows))
         for row in rows:
             group = row["group"]
+            # The game uses these fields to merge edits into its indexed sheets.
             entry = {
                 **row,
                 "__separator_group_ID": group,
