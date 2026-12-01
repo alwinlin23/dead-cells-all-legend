@@ -16,24 +16,115 @@ ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "dist" / "workshop"
 CONTENT = OUTPUT / "content"
 MANIFEST = OUTPUT / "workshop.vdf"
+DESCRIPTION_MANIFEST = OUTPUT / "description-only.vdf"
 PREVIEW = ROOT / "workshop-preview.png"
 PUBLIC = "0"
 MOD_NAME = "All Legend"
 TITLE = "All Legend | 全武器传奇"
-DESCRIPTION = (
-    "订阅后，在游戏的玩法选项中启用 Mod 界面。进入自定义模式，在高级选项中勾选"
-    "「所有武器和技能都是传奇」，开始新局时启用 All Legend。起始铁剑、弓和木盾也会获得 L 品质。 "
-    "Enable the mod interface in Gameplay options. In Custom Mode, enable "
-    "All weapons and skills are legendary under Advanced Options, then select All Legend when starting a new run. "
-    f"Verified with macOS Steam build {BUILD_ID}."
-)
+GITHUB_URL = "https://github.com/alwinlin23/dead-cells-all-legend"
+GAME_UPDATE = "35.9"
+GEAR_GROUPS = {"DeployedTrap", "Grenade", "SideKick", "Power", "Melee", "Ranged", "Shield"}
+LEGENDARY_WEIGHT = 1 << 30
+DESCRIPTION_TEMPLATE = f"""[h2]简体中文[/h2]
+
+[b]当前支持的游戏版本[/b]为《死亡细胞》Update {GAME_UPDATE}，已在 macOS Steam 构建 {BUILD_ID} 的装备生成器上验证。
+
+支持普通模式。订阅并下载后，在游戏的「选项 → 玩法」中启用 Mod 界面，然后开始一局新的普通模式，在列表中勾选 All Legend。
+
+有普通词条槽的近战武器、远程武器、盾牌和技能（含宠物召唤）可生成 L 品质。能放进背包的武器会带着自己的品质进背包。
+
+普通模式下，低等级装备可能还没有词条槽。护符走原版品质规则。无色缩放和专属传奇词条取决于装备的生成方式。
+
+在自定义模式中勾选「所有武器和技能都是传奇」，也能让生锈铁剑、初学者弓和木盾在开局获得 L 品质。
+
+[url={GITHUB_URL}]GitHub 源码（私有仓库）[/url]
+
+[h3]更新日志[/h3]
+
+{{changelog_zh}}
+
+[h2]English[/h2]
+
+[b]Currently supported game version[/b] is Dead Cells Update {GAME_UPDATE}, verified with the item generator in macOS Steam build {BUILD_ID}.
+
+Works in Normal Mode. Subscribe and let Steam download the mod. Enable the mod interface in Gameplay options, start a new Normal Mode run, and select All Legend in the mod list.
+
+Melee weapons, ranged weapons, shields, and skills, including pet summons, can roll L quality when they have a basic affix slot. Weapons keep their quality in the Backpack.
+
+Low-level gear can have zero affix slots in Normal Mode. Amulets use the base game's quality rules. Colorless scaling and unique legendary affixes depend on how the item is generated.
+
+In Custom Mode, enable All weapons and skills are legendary to get L quality on the starter sword, bow, and shield as well.
+
+[url={GITHUB_URL}]GitHub source code (private repository)[/url]
+
+[h3]Changelog[/h3]
+
+{{changelog_en}}"""
 
 
 def vdf_value(value):
     return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def read_affix_sheet(game_dir):
+def read_changelog(readme, heading):
+    section = re.search(
+        rf"^### {re.escape(heading)}\n(.*?)(?=^#{{1,3}} |\Z)",
+        readme,
+        re.MULTILINE | re.DOTALL,
+    )
+    if section is None:
+        raise ValueError(f"README.md is missing the {heading} section.")
+
+    entries = re.findall(r"^#### ([^\n]+)\n(.*?)(?=^#### |\Z)", section[1], re.MULTILINE | re.DOTALL)
+    releases = [(version, summary.strip()) for version, summary in entries]
+    if not releases or any(not summary for _, summary in releases):
+        raise ValueError(f"README.md has an incomplete {heading} section.")
+    return releases
+
+
+def workshop_metadata(readme):
+    releases_zh = read_changelog(readme, "更新日志")
+    releases_en = read_changelog(readme, "Changelog")
+    if [version for version, _ in releases_zh] != [version for version, _ in releases_en]:
+        raise ValueError("The two README changelogs must list the same versions and dates in order.")
+
+    description = DESCRIPTION_TEMPLATE.format(
+        changelog_zh="\n\n".join(f"[b]{version}[/b]\n{summary}" for version, summary in releases_zh),
+        changelog_en="\n\n".join(f"[b]{version}[/b]\n{summary}" for version, summary in releases_en),
+    )
+    latest_version, latest_zh = releases_zh[0]
+    _, latest_en = releases_en[0]
+    return description, f"{latest_version}\n\n{latest_zh}\n\n{latest_en}"
+
+
+def workshop_item_id():
+    if MANIFEST.exists():
+        match = re.search(r'"publishedfileid"\s+"(\d+)"', MANIFEST.read_text(encoding="utf-8"))
+        if match:
+            return match[1]
+    return "0"
+
+
+def write_manifest(path, fields):
+    lines = [f"\t{vdf_value(key)}\t{vdf_value(value)}" for key, value in fields.items()]
+    path.write_text("\n".join(['"workshopitem"', "{", *lines, "}", ""]), encoding="utf-8")
+    print(path)
+
+
+def build_description_update():
+    published_id = workshop_item_id()
+    if published_id == "0":
+        raise ValueError("Publish the full package before updating the Workshop description.")
+
+    description, _ = workshop_metadata((ROOT / "README.md").read_text(encoding="utf-8"))
+    write_manifest(DESCRIPTION_MANIFEST, {
+        "appid": APP_ID,
+        "publishedfileid": published_id,
+        "description": description,
+    })
+
+
+def read_database(game_dir):
     """Read the game's CastleDB without unpacking its other assets."""
     with (game_dir / "res.pak").open("rb") as archive:
         magic, header_size, _ = struct.unpack("<4sII", archive.read(12))
@@ -51,42 +142,85 @@ def read_affix_sheet(game_dir):
         if zlib.adler32(data) != checksum:
             raise ValueError("The game database checksum did not match.")
 
-    return next(sheet for sheet in json.loads(data)["sheets"] if sheet["name"] == "affix")
+    return {sheet["name"]: sheet for sheet in json.loads(data)["sheets"]}
+
+
+def pack_rows(database, changes):
+    """Pack CastleDB row overrides under data.cdb_/<sheet>/<id>.json."""
+    data = bytearray()
+    directory = b"\x00\x01" + struct.pack("<I", 1)
+    directory += b"\x09data.cdb_\x01" + struct.pack("<I", len(changes))
+    for table, rows in changes.items():
+        sheet = database[table]
+        positions = {row["id"]: index for index, row in enumerate(sheet["lines"])}
+        group_names = sheet["props"]["separatorTitles"]
+        name = table.encode("utf-8")
+        directory += bytes([len(name)]) + name + b"\x01" + struct.pack("<I", len(rows))
+        for row in rows:
+            group = row["group"]
+            entry = {
+                **row,
+                "__separator_group_ID": group,
+                "__separator_group_Name": group_names[group],
+                "__original_Index": row.get("index", positions[row["id"]]),
+            }
+            payload = json.dumps(entry, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+            filename = (row["id"] + ".json").encode("utf-8")
+            directory += bytes([len(filename)]) + filename + b"\x00"
+            directory += struct.pack("<III", len(data), len(payload), zlib.adler32(payload))
+            data.extend(payload)
+    header = b"PAK\x00" + struct.pack("<II", 16 + len(directory), len(data))
+    return header + directory + b"DATA" + data
 
 
 def make_native_pak(game_dir):
-    """Allow the three basic starter weapons to use the built-in legendary rule."""
-    sheet = read_affix_sheet(game_dir)
-    legendary = next(row for row in sheet["lines"] if row["id"] == "Legendary").copy()
+    """Make Legendary eligible for the first basic affix roll."""
+    database = read_database(game_dir)
+    affix_sheet = database["affix"]
+    affixes = {row["id"]: row for row in affix_sheet["lines"]}
+    basic_group = affix_sheet["props"]["separatorTitles"].index("Basic")
+    legendary = {**affixes["Legendary"], "group": basic_group, "chance": LEGENDARY_WEIGHT}
     legendary["forbiddenTags"] = [
         tag for tag in legendary["forbiddenTags"] if tag.get("tag") != "RustyItem"
     ]
-    group = legendary["group"]
-    legendary["__separator_group_ID"] = group
-    legendary["__separator_group_Name"] = sheet["props"]["separatorTitles"][group]
-    legendary["__original_Index"] = legendary["index"]
-    row = json.dumps(legendary, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
-    # The native mod archive has one CastleDB row under data.cdb_/affix.
-    directory = b"\x00\x01" + struct.pack("<I", 1)
-    for name in (b"data.cdb_", b"affix"):
-        directory += bytes([len(name)]) + name + b"\x01" + struct.pack("<I", 1)
-    filename = b"Legendary.json"
-    directory += bytes([len(filename)]) + filename + b"\x00"
-    directory += struct.pack("<III", 0, len(row), zlib.adler32(row))
-    header = b"PAK\x00" + struct.pack("<II", 16 + len(directory), len(row))
-    return header + directory + b"DATA" + row
+    # The draw uses a 30-bit random number and a signed 32-bit sum of weights.
+    # Put Legendary first so an eligible roll selects it and later rolls use the regular pool.
+    other_basic = [
+        row for row in affixes.values()
+        if row["id"] != "Legendary" and row["group"] == basic_group and row["chance"] > 0
+    ]
+    if any(row["index"] < legendary["index"] for row in other_basic):
+        raise ValueError("This game database does not place Legendary first in the basic affix pool.")
+    if LEGENDARY_WEIGHT + sum(row["chance"] for row in other_basic) >= 1 << 31:
+        raise ValueError("This game database exceeds the basic affix weight limit.")
+
+    item_sheet = database["item"]
+    item_groups = item_sheet["props"]["separatorTitles"]
+    gear = [row for row in item_sheet["lines"] if item_groups[row["group"]] in GEAR_GROUPS]
+
+    # An advanced affix can roll first. Leech would then block Legendary.
+    leech = affixes["Leech"].copy()
+    excluded = {entry["item"] for entry in leech["forbiddenItem"]}
+    leech["forbiddenItem"] = leech["forbiddenItem"] + [
+        {"item": row["id"]} for row in gear if row["id"] not in excluded
+    ]
+
+    special_items = []
+    for row in gear:
+        if row["id"] in {"Pokebomb", "Map"}:
+            tags = [tag for tag in row["tags"] if tag.get("tag") != "NoAffix"]
+            special_items.append({**row, "tags": tags})
+
+    return pack_rows(database, {"affix": [legendary, leech], "item": special_items})
 
 
 def build(game_dir=DEFAULT_GAME):
     if not PREVIEW.is_file():
         raise FileNotFoundError(PREVIEW)
 
-    published_id = "0"
-    if MANIFEST.exists():
-        match = re.search(r'"publishedfileid"\s+"(\d+)"', MANIFEST.read_text(encoding="utf-8"))
-        if match:
-            published_id = match.group(1)
+    published_id = workshop_item_id()
+    description, change_note = workshop_metadata((ROOT / "README.md").read_text(encoding="utf-8"))
 
     pak = make_native_pak(game_dir)
     CONTENT.mkdir(parents=True, exist_ok=True)
@@ -107,14 +241,18 @@ def build(game_dir=DEFAULT_GAME):
         "previewfile": str(PREVIEW),
         "visibility": PUBLIC,
         "title": TITLE,
-        "description": DESCRIPTION,
+        "description": description,
+        "changenote": change_note,
     }
-    lines = [f"\t{vdf_value(key)}\t{vdf_value(value)}" for key, value in fields.items()]
-    MANIFEST.write_text('\n'.join(['"workshopitem"', "{", *lines, "}", ""]), encoding="utf-8")
-    print(MANIFEST)
+    write_manifest(MANIFEST, fields)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Build the Steam Workshop package.")
     parser.add_argument("--game-dir", type=Path, default=DEFAULT_GAME)
-    build(parser.parse_args().game_dir.expanduser())
+    parser.add_argument("--description-only", action="store_true", help="Prepare a description-only update.")
+    args = parser.parse_args()
+    if args.description_only:
+        build_description_update()
+    else:
+        build(args.game_dir.expanduser())
