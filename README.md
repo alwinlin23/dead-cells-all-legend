@@ -2,7 +2,14 @@
 
 ## 简体中文
 
-在《死亡细胞》的普通模式中，有普通词条槽的近战武器、远程武器、盾牌和技能（含宠物召唤）可生成 `L` 品质。
+一把平时会跳过的武器，掉落时带着传奇标记 `L`，我就更愿意拿它打一关。这是我做 All Legend 的初衷。
+
+- **跟着掉落换打法。** 捡到 `L` 盾牌就试试格挡反击，碰到 `L` 猫头鹰召唤就配一把远程武器。
+- **给下一局加点挑战。** 用拿到的第一把 `L` 武器打完整个区域，看看它能不能带你过关。
+
+在普通模式开始新局时勾选 All Legend。普通商店、宝箱或敌人掉落中的武器、盾牌和技能（含宠物召唤），符合传奇生成条件且有普通词条槽时，都可以获得 `L` 品质。
+
+**欢迎反馈平衡性。** 如果觉得这个 Mod 让装备太强，欢迎在工坊留言区说说哪些效果可以调低。也欢迎分享你试到的有趣搭配。
 
 **当前支持的游戏版本**为《死亡细胞》Update 35.9，已在 macOS Steam 构建 `23762174` 的装备生成器上验证。
 
@@ -94,7 +101,14 @@ python3 build_workshop.py
 
 ## English
 
-In Dead Cells Normal Mode, melee weapons, ranged weapons, shields, and skills, including pet summons, can roll `L` quality when they have a basic affix slot.
+When a weapon I'd usually skip drops with the legendary `L` marker, I'm much more likely to take it through a biome. That's why I made All Legend.
+
+- **Build around the drop.** Pick up an `L` shield and try a parry-focused run, or pair an `L` owl summon with a ranged weapon.
+- **Try a first-weapon challenge.** See if the first `L` weapon you pick up can carry you through an entire biome.
+
+Select All Legend when starting a new Normal Mode run. Eligible weapons, shields, and skills, including pet summons, can roll `L` in shops, chests, and enemy drops when they have a basic affix slot.
+
+**Balance feedback is welcome.** If the mod feels overpowered, tell us in the Workshop comments which effects you'd tone down. We'd also like to hear which combinations surprised you.
 
 **Currently supported game version** is Dead Cells Update 35.9, verified with the item generator in macOS Steam build `23762174`.
 
