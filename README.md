@@ -1,43 +1,36 @@
 # All Legend · 全武器传奇
 
+[简体中文](#简体中文) · [English](#english)
+
 ## 简体中文
 
-一把平时会跳过的武器，掉落时带着传奇标记 `L`，我就更愿意拿它打一关。这是我做 All Legend 的初衷。
+厌倦了一直用同一套装备？试试 All Legend 吧，也许会有不一样的体验 😜
 
-- **跟着掉落换打法。** 捡到 `L` 盾牌就试试格挡反击，碰到 `L` 猫头鹰召唤就配一把远程武器。
-- **给下一局加点挑战。** 用拿到的第一把 `L` 武器打完整个区域，看看它能不能带你过关。
+平时不买的那把剑，这回挂了个 `IV-L`，没准就想买来砍两下。宝箱里开出 `V-L` 的盾，就试试打一关盾反。打怪掉了只 `L` 猫头鹰，正好配把弓试试。
 
-在普通模式开始新局时勾选 All Legend。普通商店、宝箱或敌人掉落中的武器、盾牌和技能（含宠物召唤），符合传奇生成条件且有普通词条槽时，都可以获得 `L` 品质。
+觉得太强了，就去工坊留言说说哪儿该调低。试出了什么好玩的搭配也欢迎分享。
 
-**欢迎反馈平衡性。** 如果觉得这个 Mod 让装备太强，欢迎在工坊留言区说说哪些效果可以调低。也欢迎分享你试到的有趣搭配。
+### 怎么开
 
-**当前支持的游戏版本**为《死亡细胞》Update 35.9，已在 macOS Steam 构建 `23762174` 的装备生成器上验证。
+1. 在 Steam 工坊订阅 All Legend。
+2. 进游戏，在「选项 → 玩法」里打开 Mod 界面。
+3. 开一局新的普通模式，在 Mod 列表里勾选 All Legend。
 
-### 游戏内启用
+[去 Steam 工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3848574574)
 
-1. 订阅工坊条目并等待 Steam 下载。
-2. 在游戏的「选项 → 玩法」中启用 Mod 界面。
-3. 开始一局新的普通模式，在 Mod 列表中勾选 **All Legend**。
+支持《死亡细胞》Update 35.9，已在 macOS Steam 构建 `23762174` 验证掉落。
 
-[Steam 创意工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3848574574)
+### 哪些装备会出 L？
 
-### 掉落举例
+名字后面的 `L` 就是传奇品质。武器、盾牌和技能都能出，猫头鹰这类召唤也算。装备本身得能出传奇，这次掉落也得分到普通词条槽。普通掉落有几条词条，还是看装备等级。
 
-以下示例适用于工坊 **v0.3.0**。
+传奇祭坛照原版来，装备可以带无色和自己的专属传奇词条。固定的 I 级开局装备可能还是普通品质，护符也照原版。武器放进背包后会保留品质。
 
-| 物品从哪来 | 你会看到什么 |
-| --- | --- |
-| 普通商店 | 一把有普通词条槽的 IV 级剑可以显示 `IV-L`。没有普通槽的低等级装备会保留原品质。 |
-| 普通宝箱 | 随机开出的 V 级盾牌符合传奇生成条件且有普通槽时，可以显示 `V-L`。 |
-| 敌人掉落 | 随机掉落的猫头鹰召唤技能也按这套规则，可以显示 `V-L`。 |
-| 传奇祭坛 | 祭坛装备沿用原版传奇生成流程，可带无色和该物品的专属传奇词条。 |
-| 开局固定装备与护符 | 生锈铁剑等固定的 I 级装备可能没有普通槽。护符沿用原版品质规则。 |
-
-可放入背包的武器会保留品质。
+想让生锈铁剑、初学者弓和木盾开局就带 `L`，在「自定义模式 → 高级选项 → 杂项」勾上「所有武器和技能都是传奇」，开新局时再选 All Legend。这个自定义选项会停用当局成就。
 
 ### 工坊 Mod 原理
 
-`build_workshop.py` 从 Steam 安装目录的 `res.pak` 读取 CastleDB。工坊 `res.pak` 含有 `data.cdb_/<表>/<ID>.json` 格式的数据覆盖。新局勾选 Mod 后，游戏加载这些数据行，由原版装备生成器计算等级、品质和词条。
+`build_workshop.py` 从游戏的 `res.pak` 读 CastleDB，把改过的行放进工坊包的 `data.cdb_/<表>/<ID>.json`。勾选 Mod 后，游戏会读入这些行，照常生成装备。
 
 ```mermaid
 flowchart TD
@@ -48,7 +41,7 @@ flowchart TD
     Loader --> Items["特定技能的词条标签"]
 ```
 
-普通掉落先按等级分配词条槽。Mod 把 `Legendary` 移到普通词条池的首位，权重设为 `2³⁰`。符合传奇规则的装备获得一个普通词条槽后，就会先抽到 `Legendary`，装备名称也会显示 `L`。Mod 还会避免这类装备抽到与 `Legendary` 冲突的 `Leech`。传奇祭坛等来源则沿用各件装备的原版传奇词条列表。
+普通掉落按等级分配词条槽。Mod 把 `Legendary` 放在普通池第一位，权重给到 `2³⁰`。符合条件的装备有普通槽时，会先抽到这条，名字于是带上 `L`。会挡住传奇的 `Leech` 从这类装备的抽选中移除。传奇祭坛还是读原版的传奇词条表。
 
 ```mermaid
 flowchart TD
@@ -60,8 +53,6 @@ flowchart TD
     Roll --> Quality["显示 L 品质"]
     Legend --> Quality
 ```
-
-想让开局的生锈铁剑、初学者弓和木盾也获得 `L`，可进入「自定义模式 → 高级选项 → 杂项」，勾选「所有武器和技能都是传奇」，然后开始新局并启用 **All Legend**。该自定义选项会停用当局成就。
 
 ### 本地独立存档启动器
 
@@ -101,42 +92,33 @@ python3 build_workshop.py
 
 ## English
 
-When a weapon I'd usually skip drops with the legendary `L` marker, I'm much more likely to take it through a biome. That's why I made All Legend.
+Tired of using the same gear every run? Give All Legend a shot. You might find a new favorite 😜
 
-- **Build around the drop.** Pick up an `L` shield and try a parry-focused run, or pair an `L` owl summon with a ranged weapon.
-- **Try a first-weapon challenge.** See if the first `L` weapon you pick up can carry you through an entire biome.
+That sword you usually leave in the shop might be `IV-L` this time. Give it a few swings. A `V-L` shield from a chest is a good excuse to try parrying, and you could pair an `L` owl drop with a bow for a biome.
 
-Select All Legend when starting a new Normal Mode run. Eligible weapons, shields, and skills, including pet summons, can roll `L` in shops, chests, and enemy drops when they have a basic affix slot.
+If it feels too strong, tell me what you'd tone down in the Workshop comments. Fun combos are welcome too.
 
-**Balance feedback is welcome.** If the mod feels overpowered, tell us in the Workshop comments which effects you'd tone down. We'd also like to hear which combinations surprised you.
+### How to turn it on
 
-**Currently supported game version** is Dead Cells Update 35.9, verified with the item generator in macOS Steam build `23762174`.
+1. Subscribe to All Legend on Steam Workshop.
+2. Open the game and turn on the mod interface in Gameplay options.
+3. Start a new Normal Mode run and select All Legend in the mod list.
 
-### Enable the mod
+[Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3848574574)
 
-1. Subscribe to the Workshop item and let Steam download it.
-2. Enable the mod interface in the game's Gameplay options.
-3. Start a new Normal Mode run and select **All Legend** in the mod list.
+Supports Dead Cells Update 35.9. Loot generation tested on macOS Steam build `23762174`.
 
-[Steam Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3848574574)
+### What can drop as L?
 
-### Loot examples
+The `L` means legendary. Weapons, shields, and skills can get it, including pet summons. The item has to support legendary quality and get a basic affix slot. Regular loot still gets its number of affixes from the item's level.
 
-These examples apply to Workshop **v0.3.0**.
+Legendary altars work as usual, with Colorless scaling and each item's own legendary affix. Fixed level I starter gear can still be regular, and amulets follow the base game's rules. Weapons keep their quality in the Backpack.
 
-| Where the item comes from | What you see |
-| --- | --- |
-| Regular shop | A level IV sword with a basic affix slot can show `IV-L`. Low-level gear with zero basic slots keeps its regular quality. |
-| Regular chest | A random level V shield can show `V-L` if it supports legendary quality and has a basic affix slot. |
-| Enemy drop | A random Great Owl summon can show `V-L` under the same rules. |
-| Legendary altar | The base game’s legendary loot path can grant Colorless scaling and the item’s unique legendary affix. |
-| Fixed starter gear and amulets | Fixed level I gear such as the Rusty Sword can have zero basic slots. Amulets use the base game’s quality rules. |
-
-Weapons that fit in the Backpack keep their quality when stored.
+To get `L` on the Rusty Sword, Beginner's Bow, and Wooden Shield at the start, turn on **All weapons and skills are legendary** under **Custom Mode → Advanced Options → Miscellaneous**. Start a new run and select All Legend. That Custom Mode option disables achievements for the run.
 
 ### How the Workshop mod works
 
-`build_workshop.py` reads CastleDB from the Steam installation’s `res.pak`. The Workshop `res.pak` carries overrides under `data.cdb_/<table>/<ID>.json`. When you select the mod for a new run, Dead Cells loads those rows and uses its own item generator for level, quality, and affixes.
+`build_workshop.py` reads CastleDB from the game's `res.pak` and puts the changed rows under `data.cdb_/<table>/<ID>.json` in the Workshop pack. Dead Cells loads those rows when you enable the mod, then generates gear as usual.
 
 ```mermaid
 flowchart TD
@@ -147,7 +129,7 @@ flowchart TD
     Loader --> Items["Affix tags on specific skills"]
 ```
 
-Ordinary loot gets affix slots based on item level. The mod moves `Legendary` to the front of the basic affix pool and gives it a weight of `2³⁰`. Eligible gear that gets a basic slot picks `Legendary` first and displays `L`. The mod also stops `Leech` from rolling on this gear because it can block `Legendary`. Legendary altars still use each item’s original legendary affix list.
+Ordinary loot gets its affix slots from the item level. The mod puts `Legendary` first in the basic pool with a weight of `2³⁰`. Eligible gear with a slot gets that roll first and shows an `L`. The mod takes `Leech` out of the pool for this gear because it can block `Legendary`. Altars still read the original legendary affix list.
 
 ```mermaid
 flowchart TD
@@ -159,8 +141,6 @@ flowchart TD
     Roll --> Quality["Display L quality"]
     Legend --> Quality
 ```
-
-To get `L` quality on the rusty sword, beginner's bow, and wooden shield, enable **All weapons and skills are legendary** under **Custom Mode → Advanced Options → Miscellaneous**. Start a new run and select **All Legend**. The Custom Mode option disables achievements for that run.
 
 ### Standalone launcher with separate saves
 
