@@ -14,7 +14,45 @@
 
 [Steam 创意工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3848574574)
 
-低等级装备可能还没有词条槽。护符走原版品质规则，无色缩放和专属传奇词条取决于装备的生成方式。武器放入背包后会保留其品质。
+### 掉落举例
+
+以下示例适用于工坊 **v0.3.0**。
+
+| 物品从哪来 | 你会看到什么 |
+| --- | --- |
+| 普通商店 | 一把有普通词条槽的 IV 级剑可以显示 `IV-L`。没有普通槽的低等级装备会保留原品质。 |
+| 普通宝箱 | 随机开出的 V 级盾牌符合传奇生成条件且有普通槽时，可以显示 `V-L`。 |
+| 敌人掉落 | 随机掉落的猫头鹰召唤技能也按这套规则，可以显示 `V-L`。 |
+| 传奇祭坛 | 祭坛装备沿用原版传奇生成流程，可带无色和该物品的专属传奇词条。 |
+| 开局固定装备与护符 | 生锈铁剑等固定的 I 级装备可能没有普通槽。护符沿用原版品质规则。 |
+
+可放入背包的武器会保留品质。
+
+### 工坊 Mod 原理
+
+`build_workshop.py` 从 Steam 安装目录的 `res.pak` 读取 CastleDB。工坊 `res.pak` 含有 `data.cdb_/<表>/<ID>.json` 格式的数据覆盖。新局勾选 Mod 后，游戏加载这些数据行，由原版装备生成器计算等级、品质和词条。
+
+```mermaid
+flowchart TD
+    Stock["Steam 安装的 res.pak"] --> Build["构建脚本读取 CastleDB"]
+    Build --> Pack["工坊 res.pak"]
+    Pack --> Loader["游戏加载数据覆盖"]
+    Loader --> Affixes["词条权重和冲突规则"]
+    Loader --> Items["特定技能的词条标签"]
+```
+
+普通掉落先按等级分配词条槽。Mod 把 `Legendary` 移到普通词条池的首位，权重设为 `2³⁰`。符合传奇规则的装备获得一个普通词条槽后，就会先抽到 `Legendary`，装备名称也会显示 `L`。Mod 还会避免这类装备抽到与 `Legendary` 冲突的 `Leech`。传奇祭坛等来源则沿用各件装备的原版传奇词条列表。
+
+```mermaid
+flowchart TD
+    Loot["生成装备"] --> Source{"物品来源"}
+    Source -->|普通掉落| Slot{"符合传奇规则且有普通槽？"}
+    Slot -->|是| Roll["先抽到 Legendary"]
+    Slot -->|否| Base["按原有槽位生成"]
+    Source -->|传奇祭坛| Legend["应用原版传奇词条列表"]
+    Roll --> Quality["显示 L 品质"]
+    Legend --> Quality
+```
 
 想让开局的生锈铁剑、初学者弓和木盾也获得 `L`，可进入「自定义模式 → 高级选项 → 杂项」，勾选「所有武器和技能都是传奇」，然后开始新局并启用 **All Legend**。该自定义选项会停用当局成就。
 
@@ -68,7 +106,45 @@ In Dead Cells Normal Mode, melee weapons, ranged weapons, shields, and skills, i
 
 [Steam Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3848574574)
 
-Low-level gear can have zero affix slots. Amulets use the base game's quality rules. Colorless scaling and unique legendary affixes depend on how the item is generated. Weapons keep their quality in the Backpack.
+### Loot examples
+
+These examples apply to Workshop **v0.3.0**.
+
+| Where the item comes from | What you see |
+| --- | --- |
+| Regular shop | A level IV sword with a basic affix slot can show `IV-L`. Low-level gear with zero basic slots keeps its regular quality. |
+| Regular chest | A random level V shield can show `V-L` if it supports legendary quality and has a basic affix slot. |
+| Enemy drop | A random Great Owl summon can show `V-L` under the same rules. |
+| Legendary altar | The base game’s legendary loot path can grant Colorless scaling and the item’s unique legendary affix. |
+| Fixed starter gear and amulets | Fixed level I gear such as the Rusty Sword can have zero basic slots. Amulets use the base game’s quality rules. |
+
+Weapons that fit in the Backpack keep their quality when stored.
+
+### How the Workshop mod works
+
+`build_workshop.py` reads CastleDB from the Steam installation’s `res.pak`. The Workshop `res.pak` carries overrides under `data.cdb_/<table>/<ID>.json`. When you select the mod for a new run, Dead Cells loads those rows and uses its own item generator for level, quality, and affixes.
+
+```mermaid
+flowchart TD
+    Stock["Steam installation res.pak"] --> Build["Builder reads CastleDB"]
+    Build --> Pack["Workshop res.pak"]
+    Pack --> Loader["Game loads data overrides"]
+    Loader --> Affixes["Affix weights and conflicts"]
+    Loader --> Items["Affix tags on specific skills"]
+```
+
+Ordinary loot gets affix slots based on item level. The mod moves `Legendary` to the front of the basic affix pool and gives it a weight of `2³⁰`. Eligible gear that gets a basic slot picks `Legendary` first and displays `L`. The mod also stops `Leech` from rolling on this gear because it can block `Legendary`. Legendary altars still use each item’s original legendary affix list.
+
+```mermaid
+flowchart TD
+    Loot["Generate gear"] --> Source{"Loot source"}
+    Source -->|Ordinary| Slot{"Eligible with a basic slot?"}
+    Slot -->|Yes| Roll["Pick Legendary first"]
+    Slot -->|No| Base["Use the existing slots"]
+    Source -->|Legendary altar| Legend["Apply the original legendary affix list"]
+    Roll --> Quality["Display L quality"]
+    Legend --> Quality
+```
 
 To get `L` quality on the rusty sword, beginner's bow, and wooden shield, enable **All weapons and skills are legendary** under **Custom Mode → Advanced Options → Miscellaneous**. Start a new run and select **All Legend**. The Custom Mode option disables achievements for that run.
 
