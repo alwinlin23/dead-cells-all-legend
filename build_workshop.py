@@ -28,11 +28,20 @@ GEAR_GROUPS = {"DeployedTrap", "Grenade", "SideKick", "Power", "Melee", "Ranged"
 LEGENDARY_WEIGHT = 1 << 30
 DESCRIPTION_TEMPLATE = f"""[h2]简体中文[/h2]
 
-[b]欢迎反馈平衡性[/b]。如果觉得这个 Mod 让装备太强，欢迎在下方留言区提建议，说说希望调低哪些效果。
+一把平时会跳过的武器，掉落时带着传奇标记 L，我就更愿意拿它打一关。这是我做 All Legend 的初衷。
+
+[b]欢迎反馈平衡性。[/b] 如果觉得这个 Mod 让装备太强，欢迎留言说说哪些效果可以调低。也欢迎分享你试到的有趣搭配。
+
+[list]
+[*][b]跟着掉落换打法。[/b] 捡到 L 盾牌就试试格挡反击，碰到 L 猫头鹰召唤就配一把远程武器。
+[*][b]给下一局加点挑战。[/b] 用拿到的第一把 L 武器打完整个区域，看看它能不能带你过关。
+[/list]
+
+在普通模式开始新局时勾选 All Legend。普通商店、宝箱或敌人掉落中的武器、盾牌和技能（含宠物召唤），符合传奇生成条件且有普通词条槽时，都可以获得 L 品质。
 
 [b]当前支持的游戏版本[/b]为《死亡细胞》Update {GAME_UPDATE}，已在 macOS Steam 构建 {BUILD_ID} 的装备生成器上验证。
 
-支持普通模式。订阅并下载后，在游戏的「选项 → 玩法」中启用 Mod 界面，然后开始一局新的普通模式，在列表中勾选 All Legend。
+订阅并下载后，在游戏的「选项 → 玩法」中启用 Mod 界面，然后开始一局新的普通模式，在列表中勾选 All Legend。
 
 [h3]掉落举例（v0.3.0）[/h3]
 
@@ -55,11 +64,20 @@ DESCRIPTION_TEMPLATE = f"""[h2]简体中文[/h2]
 
 [h2]English[/h2]
 
-[b]Balance feedback is welcome.[/b] If the mod feels overpowered, please tell us in the comments which effects you would tone down.
+When a weapon I'd usually skip drops with the legendary L marker, I'm much more likely to take it through a biome. That's why I made All Legend.
+
+[b]Balance feedback is welcome.[/b] If the mod feels overpowered, tell us in the comments which effects you'd tone down. We'd also like to hear which combinations surprised you.
+
+[list]
+[*][b]Build around the drop.[/b] Pick up an L shield and try a parry-focused run, or pair an L owl summon with a ranged weapon.
+[*][b]Try a first-weapon challenge.[/b] See if the first L weapon you pick up can carry you through an entire biome.
+[/list]
+
+Select All Legend when starting a new Normal Mode run. Eligible weapons, shields, and skills, including pet summons, can roll L in shops, chests, and enemy drops when they have a basic affix slot.
 
 [b]Currently supported game version[/b] is Dead Cells Update {GAME_UPDATE}, verified with the item generator in macOS Steam build {BUILD_ID}.
 
-Works in Normal Mode. Subscribe and let Steam download the mod. Enable the mod interface in Gameplay options, start a new Normal Mode run, and select All Legend in the mod list.
+Subscribe and let Steam download the mod. Enable the mod interface in Gameplay options, start a new Normal Mode run, and select All Legend in the mod list.
 
 [h3]Loot examples (v0.3.0)[/h3]
 
