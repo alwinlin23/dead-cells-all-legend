@@ -37,7 +37,7 @@ DESCRIPTION_TEMPLATE = f"""[h2]简体中文[/h2]
 
 在自定义模式中勾选「所有武器和技能都是传奇」，也能让生锈铁剑、初学者弓和木盾在开局获得 L 品质。
 
-[url={GITHUB_URL}]GitHub 源码（私有仓库）[/url]
+[url={GITHUB_URL}]GitHub 源码[/url]
 
 [h3]更新日志[/h3]
 
@@ -55,7 +55,7 @@ Low-level gear can have zero affix slots in Normal Mode. Amulets use the base ga
 
 In Custom Mode, enable All weapons and skills are legendary to get L quality on the starter sword, bow, and shield as well.
 
-[url={GITHUB_URL}]GitHub source code (private repository)[/url]
+[url={GITHUB_URL}]GitHub source code[/url]
 
 [h3]Changelog[/h3]
 
