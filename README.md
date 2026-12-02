@@ -6,10 +6,10 @@
 
 **同一套装备玩腻了？** 指虎嫌手短，重剑嫌出手慢，最后又买回那把老熟人。先把手伸长一点，想打快了就加攻速，想看看平时回收的装备带 L 是什么样，就开 All Legend 打一关。
 
-1. [攻击范围 ×2](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#melee-range-x2)。先退半步，再试试那副指虎。
-2. [攻击范围 ×2 + 三倍攻速](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#melee-range-x2-attack-speed-x3)。距离够了还嫌慢，就捡把重剑打一整套。
-3. [攻击范围 ×3](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#attack-range-x3)。还想打得更远，换电鞭试试能从哪儿勾到怪。
-4. [攻击范围 ×3 + 三倍攻速](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#attack-range-x3-attack-speed-x3)。想站得远也想出手快，就开这档。
+1. [攻击范围 ×2](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#melee-range-x2)。先退半步，再试试那副指虎。 [Steam 工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849121971)
+2. [攻击范围 ×2 + 三倍攻速](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#melee-range-x2-attack-speed-x3)。距离够了还嫌慢，就捡把重剑打一整套。 [Steam 工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849154719)
+3. [攻击范围 ×3](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#attack-range-x3)。还想打得更远，换电鞭试试能从哪儿勾到怪。 [Steam 工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849425478)
+4. [攻击范围 ×3 + 三倍攻速](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#attack-range-x3-attack-speed-x3)。想站得远也想出手快，就开这档。 [Steam 工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849425535)
 5. 挑一档范围，再加 [All Legend · 全武器传奇](https://github.com/alwinlin23/dead-cells-all-legend)（工坊 v0.3.0）。刷到带 L 的冷门武器，带它打一关再决定回不回收。
 
 商店里那把平时不买的剑，这回刷了个 IV-L，我就想买来砍两下。宝箱里开出 V-L 的盾，正好练一关盾反。打怪掉了只带 L 的猫头鹰，正好配把弓。
@@ -100,10 +100,10 @@ python3 build_workshop.py
 
 **Tired of the same loadout?** The gauntlets feel too short, the Broadsword takes forever, and there I am buying the same weapon again. Give the stuff you skip more reach, throw in faster swings, or take an L drop through a biome with All Legend.
 
-1. [Attack Range ×2](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#melee-range-x2). Take a step back and give those gauntlets another shot.
-2. [Attack Range ×2 + Triple Attack Speed](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#melee-range-x2-attack-speed-x3). Got enough reach? Try getting a full Broadsword combo off this time.
-3. [Attack Range ×3](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#attack-range-x3). Want to stand even farther back? See what the Electric Whip can catch from there.
-4. [Attack Range ×3 + Triple Attack Speed](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#attack-range-x3-attack-speed-x3). Pick this one if you want the longest reach and faster swings.
+1. [Attack Range ×2](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#melee-range-x2). Take a step back and give those gauntlets another shot. [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849121971)
+2. [Attack Range ×2 + Triple Attack Speed](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#melee-range-x2-attack-speed-x3). Got enough reach? Try getting a full Broadsword combo off this time. [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849154719)
+3. [Attack Range ×3](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#attack-range-x3). Want to stand even farther back? See what the Electric Whip can catch from there. [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849425478)
+4. [Attack Range ×3 + Triple Attack Speed](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#attack-range-x3-attack-speed-x3). Pick this one if you want the longest reach and faster swings. [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849425535)
 5. Pick one range mod and add [All Legend](https://github.com/alwinlin23/dead-cells-all-legend) (Workshop v0.3.0). Give an L drop you'd usually recycle a whole biome first.
 
 That sword I always leave in the shop? If it rolls IV-L, I'm buying it for a few swings. A V-L shield from a chest is a good excuse to parry your way through a biome. An L owl drop off a mob? That's going in a bow build.
