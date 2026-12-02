@@ -24,6 +24,8 @@ TITLE = "All Legend | 全武器传奇"
 GITHUB_URL = "https://github.com/alwinlin23/dead-cells-all-legend"
 MELEE_RANGE_URL = "https://steamcommunity.com/sharedfiles/filedetails/?id=3849121971"
 COMBINED_URL = "https://steamcommunity.com/sharedfiles/filedetails/?id=3849154719"
+TRIPLE_RANGE_URL = "https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#attack-range-x3"
+TRIPLE_COMBINED_URL = "https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#attack-range-x3-attack-speed-x3"
 ALL_LEGEND_URL = "https://steamcommunity.com/sharedfiles/filedetails/?id=3848574574"
 GAME_UPDATE = "35.9"
 WORKSHOP_DESCRIPTION_LIMIT = 8000
@@ -31,12 +33,14 @@ GEAR_GROUPS = {"DeployedTrap", "Grenade", "SideKick", "Power", "Melee", "Ranged"
 LEGENDARY_WEIGHT = 1 << 30
 DESCRIPTION_TEMPLATE = f"""[h2]简体中文[/h2]
 
-[b]同一套装备玩腻了？[/b] 我进商店也总买那几把。平时嫌手短的武器，这回让它打两倍远，或者连攻速也提到三倍。想试试传奇词条，就开 All Legend，捡把带 L 的打一关。
+[b]同一套装备玩腻了？[/b] 指虎嫌手短，重剑嫌出手慢，最后又买回那把老熟人。先把手伸长一点，想打快了就加攻速，想看看平时回收的装备带 L 是什么样，就开 All Legend 打一关。
 
 [olist]
-[*][url={MELEE_RANGE_URL}]近战攻击距离 ×2[/url]。先试这档。嫌指虎手短的话，退一步再出拳。
-[*][url={COMBINED_URL}]近战攻击距离 ×2 + 三倍攻速[/url]。范围够了还嫌慢，就换合并版。把以前嫌起手慢的那把大剑捡回来，打一整套试试。
-[*]还不够爽？开着合并版再加 [url={ALL_LEGEND_URL}]All Legend · 全武器传奇[/url]（工坊 v0.3.0）。看看那把你老回收的武器，带了传奇词条好不好用。
+[*][url={MELEE_RANGE_URL}]攻击范围 ×2[/url]。先退半步，再试试那副指虎。
+[*][url={COMBINED_URL}]攻击范围 ×2 + 三倍攻速[/url]。距离够了还嫌慢，就捡把重剑打一整套。
+[*][url={TRIPLE_RANGE_URL}]攻击范围 ×3[/url]。还想打得更远，换电鞭试试能从哪儿勾到怪。
+[*][url={TRIPLE_COMBINED_URL}]攻击范围 ×3 + 三倍攻速[/url]。想站得远也想出手快，就开这档。
+[*]挑一档范围，再加 [url={ALL_LEGEND_URL}]All Legend · 全武器传奇[/url]（工坊 v0.3.0）。刷到带 L 的冷门武器，带它打一关再决定回不回收。
 [/olist]
 
 商店里那把平时不买的剑，这回刷了个 IV-L，我就想买来砍两下。宝箱里开出 V-L 的盾，正好练一关盾反。打怪掉了只带 L 的猫头鹰，正好配把弓。
@@ -65,12 +69,14 @@ DESCRIPTION_TEMPLATE = f"""[h2]简体中文[/h2]
 
 [h2]English[/h2]
 
-[b]Tired of the same loadout?[/b] I keep buying the same few weapons too. Give the melee stuff you usually skip twice the reach. Throw in triple attack speed if you want faster swings, or run All Legend and see what drops with an L.
+[b]Tired of the same loadout?[/b] The gauntlets feel too short, the Broadsword takes forever, and there I am buying the same weapon again. Give the stuff you skip more reach, throw in faster swings, or take an L drop through a biome with All Legend.
 
 [olist]
-[*][url={MELEE_RANGE_URL}]Melee Range ×2[/url]. Start here. Give the gauntlets another shot from a step back.
-[*][url={COMBINED_URL}]Melee Range ×2 + Triple Attack Speed[/url]. Want faster swings too? Switch to the combined version and see if you can finish a Broadsword combo now.
-[*]Still want more? Add [url={ALL_LEGEND_URL}]All Legend[/url] (Workshop v0.3.0) alongside the combined version. See what that weapon you always recycle does with its legendary affix.
+[*][url={MELEE_RANGE_URL}]Attack Range ×2[/url]. Take a step back and give those gauntlets another shot.
+[*][url={COMBINED_URL}]Attack Range ×2 + Triple Attack Speed[/url]. Got enough reach? Try getting a full Broadsword combo off this time.
+[*][url={TRIPLE_RANGE_URL}]Attack Range ×3[/url]. Want to stand even farther back? See what the Electric Whip can catch from there.
+[*][url={TRIPLE_COMBINED_URL}]Attack Range ×3 + Triple Attack Speed[/url]. Pick this one if you want the longest reach and faster swings.
+[*]Pick one range mod and add [url={ALL_LEGEND_URL}]All Legend[/url] (Workshop v0.3.0). Give an L drop you'd usually recycle a whole biome first.
 [/olist]
 
 That sword I always leave in the shop? If it rolls IV-L, I'm buying it for a few swings. A V-L shield from a chest is a good excuse to parry your way through a biome. An L owl drop off a mob? That's going in a bow build.
