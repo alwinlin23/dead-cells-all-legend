@@ -33,14 +33,14 @@ GEAR_GROUPS = {"DeployedTrap", "Grenade", "SideKick", "Power", "Melee", "Ranged"
 LEGENDARY_WEIGHT = 1 << 30
 DESCRIPTION_TEMPLATE = f"""[h2]简体中文[/h2]
 
-[b]同一套装备玩腻了？[/b] 指虎嫌手短，重剑嫌出手慢，最后又买回那把老熟人。先把手伸长一点，想打快了就加攻速，想看看平时回收的装备带 L 是什么样，就开 All Legend 打一关。
+[b]同一套装备玩腻了？[/b] 下把开 All Legend，挑把平时见了就回收的武器，试试带 L 是什么手感。指虎老差半步？开两倍攻击范围。重剑第三下还没砸出来就得滚？试试两倍攻击范围加三倍攻速。
 
 [olist]
-[*][url={MELEE_RANGE_URL}]攻击范围 ×2[/url]。先退半步，再试试那副指虎。
-[*][url={COMBINED_URL}]攻击范围 ×2 + 三倍攻速[/url]。距离够了还嫌慢，就捡把重剑打一整套。
-[*][url={TRIPLE_RANGE_URL}]攻击范围 ×3[/url]。还想打得更远，换电鞭试试能从哪儿勾到怪。
-[*][url={TRIPLE_COMBINED_URL}]攻击范围 ×3 + 三倍攻速[/url]。想站得远也想出手快，就开这档。
-[*]挑一档范围，再加 [url={ALL_LEGEND_URL}]All Legend · 全武器传奇[/url]（工坊 v0.3.0）。刷到带 L 的冷门武器，带它打一关再决定回不回收。
+[*][url={MELEE_RANGE_URL}]攻击范围 ×2[/url]。先从这档试，拿把短手武器，站开点打。
+[*][url={COMBINED_URL}]攻击范围 ×2 + 三倍攻速[/url]。距离够了，就换把平常嫌慢的重武器试试。
+[*][url={TRIPLE_RANGE_URL}]攻击范围 ×3[/url]。想再站远点就换这档，看看电鞭能隔多远连到下一只怪。
+[*][url={TRIPLE_COMBINED_URL}]攻击范围 ×3 + 三倍攻速[/url]。站在怪堆外起手，试试一口气砸完一整套。
+[*][url={ALL_LEGEND_URL}]All Legend · 全武器传奇[/url]。选好一档范围后可以加上它，也能单开。刷到有意思的 L 装备，就围着它配一局。
 [/olist]
 
 商店里那把平时不买的剑，这回刷了个 IV-L，我就想买来砍两下。宝箱里开出 V-L 的盾，正好练一关盾反。打怪掉了只带 L 的猫头鹰，正好配把弓。
@@ -69,14 +69,14 @@ DESCRIPTION_TEMPLATE = f"""[h2]简体中文[/h2]
 
 [h2]English[/h2]
 
-[b]Tired of the same loadout?[/b] The gauntlets feel too short, the Broadsword takes forever, and there I am buying the same weapon again. Give the stuff you skip more reach, throw in faster swings, or take an L drop through a biome with All Legend.
+[b]Tired of the same loadout?[/b] Turn on All Legend. Pick a weapon you usually recycle and give its L version a biome. Keep whiffing with the gauntlets? Try double reach. If you're always rolling before the third Broadsword swing, try double reach with triple attack speed.
 
 [olist]
-[*][url={MELEE_RANGE_URL}]Attack Range ×2[/url]. Take a step back and give those gauntlets another shot.
-[*][url={COMBINED_URL}]Attack Range ×2 + Triple Attack Speed[/url]. Got enough reach? Try getting a full Broadsword combo off this time.
-[*][url={TRIPLE_RANGE_URL}]Attack Range ×3[/url]. Want to stand even farther back? See what the Electric Whip can catch from there.
-[*][url={TRIPLE_COMBINED_URL}]Attack Range ×3 + Triple Attack Speed[/url]. Pick this one if you want the longest reach and faster swings.
-[*]Pick one range mod and add [url={ALL_LEGEND_URL}]All Legend[/url] (Workshop v0.3.0). Give an L drop you'd usually recycle a whole biome first.
+[*][url={MELEE_RANGE_URL}]Attack Range ×2[/url]. Start here. Grab a short weapon and give yourself a little room to swing.
+[*][url={COMBINED_URL}]Attack Range ×2 + Triple Attack Speed[/url]. Once you have the reach, try a heavy weapon you normally pass up for being slow.
+[*][url={TRIPLE_RANGE_URL}]Attack Range ×3[/url]. Want to stand farther back? See how far the Electric Whip can chain to the next mob.
+[*][url={TRIPLE_COMBINED_URL}]Attack Range ×3 + Triple Attack Speed[/url]. Start outside the pack and see if you can get the whole combo off in one go.
+[*][url={ALL_LEGEND_URL}]All Legend[/url]. Add it to any one range mod or play it on its own. Find an L drop you like and build the run around it.
 [/olist]
 
 That sword I always leave in the shop? If it rolls IV-L, I'm buying it for a few swings. A V-L shield from a chest is a good excuse to parry your way through a biome. An L owl drop off a mob? That's going in a bow build.
