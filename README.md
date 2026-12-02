@@ -4,13 +4,15 @@
 
 ## 简体中文
 
-厌倦了一直用同一套装备？试试 All Legend 吧，也许会有不一样的体验 😜
+**同一套装备玩腻了？** 我进商店也总买那几把。平时嫌手短的武器，这回让它打两倍远，或者连攻速也提到三倍。想试试传奇词条，就开 All Legend，捡把带 L 的打一关。
 
-平时不买的那把剑，这回挂了个 `IV-L`，没准就想买来砍两下。宝箱里开出 `V-L` 的盾，就试试打一关盾反。打怪掉了只 `L` 猫头鹰，正好配把弓试试。
+1. [近战攻击距离 ×2](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#melee-range-x2)。先试这档。嫌指虎手短的话，退一步再出拳。
+2. [近战攻击距离 ×2 + 三倍攻速](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#melee-range-x2-attack-speed-x3)。范围够了还嫌慢，就换合并版。把以前嫌起手慢的那把大剑捡回来，打一整套试试。
+3. 还不够爽？开着合并版再加 [All Legend · 全武器传奇](https://github.com/alwinlin23/dead-cells-all-legend)（工坊 v0.3.0）。看看那把你老回收的武器，带了传奇词条好不好用。
 
-觉得太强了，就去工坊留言说说哪儿该调低。试出了什么好玩的搭配也欢迎分享。
+商店里那把平时不买的剑，这回刷了个 IV-L，我就想买来砍两下。宝箱里开出 V-L 的盾，正好练一关盾反。打怪掉了只带 L 的猫头鹰，正好配把弓。
 
-做近战范围 Mod 时我也是这么想的。平时嫌指虎手短，就让它打远一点，捡起来过一张图试试。[试试近战武器攻击范围 ×2](https://steamcommunity.com/sharedfiles/filedetails/?id=3849121971)
+觉得太强了，就在留言区说说哪儿该调低。试出了什么好玩的搭配，也欢迎贴出来。
 
 ### 怎么开
 
@@ -94,13 +96,15 @@ python3 build_workshop.py
 
 ## English
 
-Tired of using the same gear every run? Give All Legend a shot. You might find a new favorite 😜
+**Tired of the same loadout?** I keep buying the same few weapons too. Give the melee stuff you usually skip twice the reach. Throw in triple attack speed if you want faster swings, or run All Legend and see what drops with an L.
 
-That sword you usually leave in the shop might be `IV-L` this time. Give it a few swings. A `V-L` shield from a chest is a good excuse to try parrying, and you could pair an `L` owl drop with a bow for a biome.
+1. [Melee Range ×2](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#melee-range-x2). Start here. Give the gauntlets another shot from a step back.
+2. [Melee Range ×2 + Triple Attack Speed](https://github.com/alwinlin23/dead-cells-weapon-range-x2-attack-speed-x3#melee-range-x2-attack-speed-x3). Want faster swings too? Switch to the combined version and see if you can finish a Broadsword combo now.
+3. Still want more? Add [All Legend](https://github.com/alwinlin23/dead-cells-all-legend) (Workshop v0.3.0) alongside the combined version. See what that weapon you always recycle does with its legendary affix.
 
-If it feels too strong, tell me what you'd tone down in the Workshop comments. Fun combos are welcome too.
+That sword I always leave in the shop? If it rolls IV-L, I'm buying it for a few swings. A V-L shield from a chest is a good excuse to parry your way through a biome. An L owl drop off a mob? That's going in a bow build.
 
-I made the melee range mod for the same reason. Those gauntlets you always pass up because they make you get too close? Give them twice the reach and take them through a biome. [Try Melee Weapon Range ×2](https://steamcommunity.com/sharedfiles/filedetails/?id=3849121971)
+If it feels too strong, tell me what you'd tone down in the comments. If you find a fun combo, drop that in too.
 
 ### How to turn it on
 

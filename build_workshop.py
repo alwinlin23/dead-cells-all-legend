@@ -23,19 +23,25 @@ MOD_NAME = "All Legend"
 TITLE = "All Legend | 全武器传奇"
 GITHUB_URL = "https://github.com/alwinlin23/dead-cells-all-legend"
 MELEE_RANGE_URL = "https://steamcommunity.com/sharedfiles/filedetails/?id=3849121971"
+COMBINED_URL = "https://steamcommunity.com/sharedfiles/filedetails/?id=3849154719"
+ALL_LEGEND_URL = "https://steamcommunity.com/sharedfiles/filedetails/?id=3848574574"
 GAME_UPDATE = "35.9"
 WORKSHOP_DESCRIPTION_LIMIT = 8000
 GEAR_GROUPS = {"DeployedTrap", "Grenade", "SideKick", "Power", "Melee", "Ranged", "Shield"}
 LEGENDARY_WEIGHT = 1 << 30
 DESCRIPTION_TEMPLATE = f"""[h2]简体中文[/h2]
 
-厌倦了一直用同一套装备？试试 All Legend 吧，也许会有不一样的体验 😜
+[b]同一套装备玩腻了？[/b] 我进商店也总买那几把。平时嫌手短的武器，这回让它打两倍远，或者连攻速也提到三倍。想试试传奇词条，就开 All Legend，捡把带 L 的打一关。
 
-平时不买的那把剑，这回挂了个 IV-L，没准就想买来砍两下。宝箱里开出 V-L 的盾，就试试打一关盾反。打怪掉了只 L 猫头鹰，正好配把弓试试。
+[olist]
+[*][url={MELEE_RANGE_URL}]近战攻击距离 ×2[/url]。先试这档。嫌指虎手短的话，退一步再出拳。
+[*][url={COMBINED_URL}]近战攻击距离 ×2 + 三倍攻速[/url]。范围够了还嫌慢，就换合并版。把以前嫌起手慢的那把大剑捡回来，打一整套试试。
+[*]还不够爽？开着合并版再加 [url={ALL_LEGEND_URL}]All Legend · 全武器传奇[/url]（工坊 v0.3.0）。看看那把你老回收的武器，带了传奇词条好不好用。
+[/olist]
 
-觉得太强了，就在留言区说说哪儿该调低。试出了什么好玩的搭配也欢迎分享。
+商店里那把平时不买的剑，这回刷了个 IV-L，我就想买来砍两下。宝箱里开出 V-L 的盾，正好练一关盾反。打怪掉了只带 L 的猫头鹰，正好配把弓。
 
-做近战范围 Mod 时我也是这么想的。平时嫌指虎手短，就让它打远一点，捡起来过一张图试试。[url={MELEE_RANGE_URL}]试试近战武器攻击范围 ×2[/url]
+觉得太强了，就在留言区说说哪儿该调低。试出了什么好玩的搭配，也欢迎贴出来。
 
 [h3]怎么开[/h3]
 
@@ -59,13 +65,17 @@ DESCRIPTION_TEMPLATE = f"""[h2]简体中文[/h2]
 
 [h2]English[/h2]
 
-Tired of using the same gear every run? Give All Legend a shot. You might find a new favorite 😜
+[b]Tired of the same loadout?[/b] I keep buying the same few weapons too. Give the melee stuff you usually skip twice the reach. Throw in triple attack speed if you want faster swings, or run All Legend and see what drops with an L.
 
-That sword you usually leave in the shop might be IV-L this time. Give it a few swings. A V-L shield from a chest is a good excuse to try parrying, and you could pair an L owl drop with a bow for a biome.
+[olist]
+[*][url={MELEE_RANGE_URL}]Melee Range ×2[/url]. Start here. Give the gauntlets another shot from a step back.
+[*][url={COMBINED_URL}]Melee Range ×2 + Triple Attack Speed[/url]. Want faster swings too? Switch to the combined version and see if you can finish a Broadsword combo now.
+[*]Still want more? Add [url={ALL_LEGEND_URL}]All Legend[/url] (Workshop v0.3.0) alongside the combined version. See what that weapon you always recycle does with its legendary affix.
+[/olist]
 
-If it feels too strong, tell me what you'd tone down in the comments. Fun combos are welcome too.
+That sword I always leave in the shop? If it rolls IV-L, I'm buying it for a few swings. A V-L shield from a chest is a good excuse to parry your way through a biome. An L owl drop off a mob? That's going in a bow build.
 
-I made the melee range mod for the same reason. Those gauntlets you always pass up because they make you get too close? Give them twice the reach and take them through a biome. [url={MELEE_RANGE_URL}]Try Melee Weapon Range ×2[/url]
+If it feels too strong, tell me what you'd tone down in the comments. If you find a fun combo, drop that in too.
 
 [h3]How to turn it on[/h3]
 
